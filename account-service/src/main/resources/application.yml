@@ -1,0 +1,53 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: account-service
+  datasource:
+    url: jdbc:h2:mem:accountdb;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: none
+  h2:
+    console:
+      enabled: true
+  sql:
+    init:
+      mode: always
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+logging:
+  level:
+    com.fintrack.account: INFO
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://postgres:5432/fintrack_account
+    driver-class-name: org.postgresql.Driver
+    username: fintrack
+    password: fintrack123
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: false
+  sql:
+    init:
+      mode: never
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/

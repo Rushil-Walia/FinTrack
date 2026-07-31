@@ -1,0 +1,17 @@
+# FinTrack
+**/target/
+**/node_modules/
+**/.env
+**/.env.local
+**/.env.production
+fintrack-ui/dist/
+fintrack-ui/.vite/
+*.class
+*.jar
+*.war
+*.log
+*.iml
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
